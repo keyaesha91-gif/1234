@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Asfia Ajrin — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F7F3EE;
+      --dark: #1A1714;
+      --accent: #C17D3C;
+      --muted: #8A7F76;
+      --card: #EDEAE5;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(247,243,238,0.88);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(26,23,20,0.08);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.02em;
+      color: var(--dark);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: 0.85rem; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 8rem 3rem 4rem;
+      position: relative;
+    }
+    .hero-content { max-width: 700px; }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.5rem;
+      border-left: 2px solid var(--accent); padding-left: 0.75rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      line-height: 1.1;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--dark);
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-sub {
+      font-size: 1.05rem; color: var(--muted);
+      max-width: 480px; margin-bottom: 2.5rem; line-height: 1.8;
+    }
+    .hero-meta {
+      display: flex; gap: 2rem; flex-wrap: wrap;
+      font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .hero-meta span strong { color: var(--dark); font-weight: 500; }
+
+    .deco-line {
+      position: absolute; right: 3rem; top: 50%;
+      transform: translateY(-50%);
+      width: 1px; height: 40vh;
+      background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+      opacity: 0.4;
+    }
+
+    /* ABOUT */
+    section { padding: 6rem 3rem; }
+    .section-label {
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 2.5rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .section-label::after {
+      content: ''; flex: 1; max-width: 60px;
+      height: 1px; background: var(--accent); opacity: 0.5;
+    }
+
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+    }
+    .about-grid h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      line-height: 1.25; font-weight: 400;
+      grid-column: 1 / 2;
+    }
+    .about-text { color: var(--muted); font-size: 0.97rem; line-height: 1.9; }
+
+    /* SKILLS */
+    .skills-section { background: var(--dark); color: var(--cream); }
+    .skills-section .section-label { color: var(--accent); }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px;
+      margin-top: 1rem;
+      border: 1px solid rgba(247,243,238,0.1);
+    }
+    .skill-card {
+      padding: 2rem 1.5rem;
+      border: 1px solid rgba(247,243,238,0.08);
+      transition: background 0.25s;
+    }
+    .skill-card:hover { background: rgba(193,125,60,0.1); }
+    .skill-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 400;
+      margin-bottom: 0.5rem; color: var(--cream);
+    }
+    .skill-card p { font-size: 0.85rem; color: rgba(247,243,238,0.5); }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem; margin-top: 1rem;
+    }
+    .project-card {
+      background: var(--card); border-radius: 4px;
+      padding: 2rem;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(26,23,20,0.1);
+    }
+    .project-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem; font-weight: 700; color: var(--accent);
+      opacity: 0.3; margin-bottom: 1rem;
+    }
+    .project-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 400; margin-bottom: 0.5rem;
+    }
+    .project-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+    /* CONTACT */
+    .contact-section {
+      background: var(--dark); color: var(--cream);
+      text-align: center;
+    }
+    .contact-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 400; margin-bottom: 1rem;
+    }
+    .contact-section h2 em { font-style: italic; color: var(--accent); }
+    .contact-section p { color: rgba(247,243,238,0.55); margin-bottom: 2rem; }
+    .contact-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+    .contact-link {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      border: 1px solid rgba(247,243,238,0.25);
+      color: var(--cream); text-decoration: none;
+      font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: background 0.2s, border-color 0.2s;
+      border-radius: 2px;
+    }
+    .contact-link:hover { background: var(--accent); border-color: var(--accent); }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark); color: rgba(247,243,238,0.3);
+      text-align: center; padding: 1.5rem 3rem;
+      font-size: 0.78rem; letter-spacing: 0.06em;
+      border-top: 1px solid rgba(247,243,238,0.06);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-tag { animation: fadeUp 0.6s ease both; }
+    .hero h1 { animation: fadeUp 0.6s 0.1s ease both; }
+    .hero-sub { animation: fadeUp 0.6s 0.2s ease both; }
+    .hero-meta { animation: fadeUp 0.6s 0.3s ease both; }
+
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 7rem 1.5rem 3rem; }
+      section { padding: 4rem 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .deco-line { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Asfia Ajrin</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="hero-tag">Portfolio — 2024</span>
+    <h1>Asfia<br><em>Ajrin</em></h1>
+    <p class="hero-sub">A 6th semester Computer Science student passionate about building clean, functional, and meaningful digital experiences.</p>
+    <div class="hero-meta">
+      <span>ID: <strong>232311095</strong></span>
+      <span>Section: <strong>C</strong></span>
+      <span>Semester: <strong>6th</strong></span>
+    </div>
+  </div>
+  <div class="deco-line"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About me</div>
+  <div class="about-grid">
+    <h2>Curious mind,<br>creative builder.</h2>
+    <div class="about-text">
+      <p>I'm Asfia Ajrin, a Computer Science student in my 6th semester. I enjoy learning new technologies and turning ideas into real projects. I believe in writing clean code and building things that actually work and look good.</p>
+      <br>
+      <p>Outside of academics, I enjoy exploring UI design, problem-solving, and continuously improving my skills through hands-on projects.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="section-label" style="color: var(--accent);">What I know</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h3>HTML & CSS</h3>
+      <p>Building structured and styled web pages</p>
+    </div>
+    <div class="skill-card">
+      <h3>JavaScript</h3>
+      <p>Adding interactivity and logic to websites</p>
+    </div>
+    <div class="skill-card">
+      <h3>Python</h3>
+      <p>Programming fundamentals and scripting</p>
+    </div>
+    <div class="skill-card">
+      <h3>Problem Solving</h3>
+      <p>Logical thinking and algorithmic approach</p>
+    </div>
+    <div class="skill-card">
+      <h3>Git & GitHub</h3>
+      <p>Version control and project hosting</p>
+    </div>
+    <div class="skill-card">
+      <h3>Learning Fast</h3>
+      <p>Picking up new tools and technologies quickly</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Projects</div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <h3>Portfolio Website</h3>
+      <p>A personal portfolio website built with HTML, CSS, and JavaScript — hosted live on GitHub Pages.</p>
+    </div>
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <h3>Academic Projects</h3>
+      <p>Various semester projects covering data structures, algorithms, and software engineering concepts.</p>
+    </div>
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <h3>More Coming Soon</h3>
+      <p>Currently working on new projects. Stay tuned for updates and additions to this portfolio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-label" style="justify-content: center; color: var(--accent);">Get in touch</div>
+  <h2>Let's <em>connect</em></h2>
+  <p>Feel free to reach out for collaborations, opportunities, or just a hello.</p>
+  <div class="contact-links">
+    <a class="contact-link" href="mailto:keyaesha91@gmail.com">keyaesha91@gmail.com</a>
+    <a class="contact-link" href="https://github.com/keyaesha91-gif/portfolio" target="_blank">GitHub</a>
+  </div>
+</section>
+
+<footer>
+  &copy; 2024 Asfia Ajrin &nbsp;·&nbsp; 232311095 &nbsp;·&nbsp; Section C, 6th Semester
+</footer>
+
+</body>
+</html>
